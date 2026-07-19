@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskVibe // Premium SaaS Task Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="startup-loader" id="startupLoader">
+        <div class="spinner-box">
+            <div class="circle-border">
+                <div class="circle-core"></div>
+            </div>
+            <p class="loader-text">Loading Dashboard...</p>
+        </div>
+    </div>
+
+    <div class="bg-gradient-glow"></div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="brand-wrapper">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <span class="brand-name">Task<span class="text-accent">Vibe</span></span>
+            </div>
+            <div class="header-actions">
+                <div style="position: relative;">
+                    <button class="action-btn" aria-label="Notifications" id="notificationBell">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notification-badge hidden" id="bellBadge"></span>
+                    </button>
+                    <div class="glass-card hidden" id="notificationMenu" style="position: absolute; top: 50px; right: 0; width: 300px; max-height: 350px; overflow-y: auto; z-index: 110; padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+                        <div style="font-size: 0.85rem; font-weight: 600; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--text-primary);">Activity Log</div>
+                        <div id="notificationList" style="display: flex; flex-direction: column; gap: 8px; font-size: 0.8rem; color: var(--text-secondary);">
+                            <div style="padding: 8px; text-align: center;">No recent activities</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="action-btn" aria-label="Toggle Theme" id="themeToggleBtn">
+                    <i class="fa-regular fa-moon" id="themeIcon"></i>
+                </button>
+                <div class="profile-avatar">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User Avatar">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-layout">
+        <div class="dashboard-container">
+            
+            <section class="hero-section fade-up">
+                <div class="hero-content">
+                    <h1 class="hero-title">Welcome, <span class="text-gradient">User</span></h1>
+                    <p class="hero-subtitle" id="currentDateStr">Loading standard operational calendar date...</p>
+                    <p class="hero-motivation"><i class="fa-solid fa-wand-magic-sparkles text-accent"></i> Turn your insights into executed milestones today.</p>
+                </div>
+                <div class="hero-illustration">
+                    <div class="floating-sphere"></div>
+                </div>
+            </section>
+
+            <section class="stats-section fade-up">
+                <div class="stats-card">
+                    <div class="stats-icon primary-gradient"><i class="fa-solid fa-list-check"></i></div>
+                    <div class="stats-info">
+                        <span class="stats-label">Total Tasks</span>
+                        <h3 class="stats-number" id="statTotalTasks">0</h3>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon success-gradient"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="stats-info">
+                        <span class="stats-label">Completed</span>
+                        <h3 class="stats-number" id="statCompletedTasks">0</h3>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon warning-gradient"><i class="fa-solid fa-clock"></i></div>
+                    <div class="stats-info">
+                        <span class="stats-label">Pending</span>
+                        <h3 class="stats-number" id="statPendingTasks">0</h3>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon accent-gradient"><i class="fa-solid fa-percent"></i></div>
+                    <div class="stats-info">
+                        <span class="stats-label">Completion Rate</span>
+                        <h3 class="stats-number" id="statCompletionRate">0%</h3>
+                        <div class="progress-track-mini">
+                            <div class="progress-bar-mini" id="statProgressBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="workspace-grid">
+                
+                <aside class="workspace-sidebar fade-right">
+                    <div class="glass-card creation-panel">
+                        <h2 class="panel-title"><i class="fa-solid fa-square-plus text-primary"></i> Create Enterprise Task</h2>
+                        <form id="taskForm" novalidate>
+                            <div class="input-group">
+                                <i class="fa-solid fa-heading input-icon"></i>
+                                <input type="text" id="taskTitle" class="form-input" required placeholder=" ">
+                                <label for="taskTitle" class="floating-label">Task Title</label>
+                                <div class="validation-message">Title is required.</div>
+                            </div>
+
+                            <div class="input-group">
+                                <i class="fa-solid fa-align-left input-icon"></i>
+                                <textarea id="taskDescription" class="form-input textarea-input" required placeholder=" "></textarea>
+                                <label for="taskDescription" class="floating-label">Task Description</label>
+                                <div class="validation-message">Description is required.</div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <i class="fa-solid fa-tags input-icon"></i>
+                                    <select id="taskCategory" class="form-input select-input" required>
+                                        <option value="" disabled selected hidden></option>
+                                        <option value="Development">Development</option>
+                                        <option value="Design">Design</option>
+                                        <option value="Marketing">Marketing</option>
+                                        <option value="Operations">Operations</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <label for="taskCategory" class="floating-label select-label">Category</label>
+                                    <div class="validation-message">Select a category.</div>
+                                </div>
+
+                                <div class="input-group">
+                                    <i class="fa-solid fa-triangle-exclamation input-icon"></i>
+                                    <select id="taskPriority" class="form-input select-input" required>
+                                        <option value="" disabled selected hidden></option>
+                                        <option value="High">High</option>
+                                        <option value="Medium">Medium</option>
+                                        <option value="Low">Low</option>
+                                    </select>
+                                    <label for="taskPriority" class="floating-label select-label">Priority</label>
+                                    <div class="validation-message">Select priority.</div>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <i class="fa-solid fa-calendar-days input-icon"></i>
+                                <input type="date" id="taskDueDate" class="form-input date-input" required>
+                                <label for="taskDueDate" class="date-floating-label">Due Date</label>
+                                <div class="validation-message">Select a valid due date.</div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="btnResetForm">
+                                    <i class="fa-solid fa-arrow-rotate-left"></i> Reset
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="btnSubmitTask">
+                                    <i class="fa-solid fa-plus"></i> Add Task
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </aside>
+
+                <section class="workspace-content fade-left">
+                    
+                    <div class="glass-card controls-card">
+                        <div class="search-wrapper">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="searchBar" placeholder="Search tasks by title or description...">
+                        </div>
+                        
+                        <div class="filter-container">
+                            <div class="filter-group">
+                                <span class="filter-label">Status:</span>
+                                <div class="filter-buttons" id="statusFilterGroup">
+                                    <button class="filter-btn active" data-filter="status" data-value="all">All</button>
+                                    <button class="filter-btn" data-filter="status" data-value="pending">Pending</button>
+                                    <button class="filter-btn" data-filter="status" data-value="completed">Completed</button>
+                                </div>
+                            </div>
+
+                            <div class="filter-group">
+                                <span class="filter-label">Priority:</span>
+                                <div class="filter-buttons" id="priorityFilterGroup">
+                                    <button class="filter-btn active" data-filter="priority" data-value="all">All</button>
+                                    <button class="filter-btn text-danger" data-filter="priority" data-value="High">High</button>
+                                    <button class="filter-btn text-warning" data-filter="priority" data-value="Medium">Medium</button>
+                                    <button class="filter-btn text-accent" data-filter="priority" data-value="Low">Low</button>
+                                </div>
+                            </div>
+
+                            <div class="filter-group">
+                                <span class="filter-label">Sort:</span>
+                                <select id="sortControl" class="sort-select">
+                                    <option value="newest">Newest Created</option>
+                                    <option value="oldest">Oldest Created</option>
+                                    <option value="dueDateAsc">Soonest Due</option>
+                                    <option value="dueDateDesc">Furthest Due</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="taskListContainer" class="task-list-container">
+                        </div>
+
+                    <div id="emptyState" class="glass-card empty-state-card hidden">
+                        <div class="empty-illustration">
+                            <i class="fa-solid fa-inbox"></i>
+                        </div>
+                        <h3>No Tasks Match Your Workspace Filters</h3>
+                        <p>Get started by clearing your current workspace parameters or provision your first corporate task using the creation panel.</p>
+                        <button class="btn btn-primary btn-sm" id="emptyStateCreateBtn">
+                            <i class="fa-solid fa-plus"></i> Provision Sample Task
+                        </button>
+                    </div>
+
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 TaskVibe Inc. Premium Enterprise System Architecture. All rights reserved.</p>
+    </footer>
+
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-pen-to-square text-secondary"></i> Modify Task Parameters</h3>
+                <button class="close-modal-btn" data-modal="editModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editTaskForm" novalidate>
+                    <input type="hidden" id="editTaskId">
+                    <div class="input-group focused">
+                        <i class="fa-solid fa-heading input-icon"></i>
+                        <input type="text" id="editTaskTitle" class="form-input" required>
+                        <label for="editTaskTitle" class="floating-label">Task Title</label>
+                        <div class="validation-message">Title is required.</div>
+                    </div>
+                    <div class="input-group focused">
+                        <i class="fa-solid fa-align-left input-icon"></i>
+                        <textarea id="editTaskDescription" class="form-input textarea-input" required></textarea>
+                        <label for="editTaskDescription" class="floating-label">Task Description</label>
+                        <div class="validation-message">Description is required.</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group focused">
+                            <i class="fa-solid fa-tags input-icon"></i>
+                            <select id="editTaskCategory" class="form-input select-input" required>
+                                <option value="Development">Development</option>
+                                <option value="Design">Design</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Operations">Operations</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <label for="editTaskCategory" class="floating-label select-label">Category</label>
+                        </div>
+                        <div class="input-group focused">
+                            <i class="fa-solid fa-triangle-exclamation input-icon"></i>
+                            <select id="editTaskPriority" class="form-input select-input" required>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                            <label for="editTaskPriority" class="floating-label select-label">Priority</label>
+                        </div>
+                    </div>
+                    <div class="input-group focused">
+                        <i class="fa-solid fa-calendar-days input-icon"></i>
+                        <input type="date" id="editTaskDueDate" class="form-input date-input" required>
+                        <label for="editTaskDueDate" class="date-floating-label">Due Date</label>
+                    </div>
+                    <div class="modal-footer-actions">
+                        <button type="button" class="btn btn-secondary cancel-modal-btn" data-modal="editModal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-window modal-sm">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-triangle-exclamation text-danger"></i> Deletion Alert</h3>
+                <button class="close-modal-btn" data-modal="deleteModal">&times;</button>
+            </div>
+            <div class="modal-body text-center">
+                <p>Are you sure you want to permanently delete this record? This action cannot be undone within the client runtime state.</p>
+                <input type="hidden" id="deleteTaskId">
+            </div>
+            <div class="modal-footer-actions space-between">
+                <button class="btn btn-secondary cancel-modal-btn" data-modal="deleteModal">Abort</button>
+                <button class="btn btn-danger" id="btnConfirmDelete">Confirm Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-circle-info text-accent"></i> Object Inspection</h3>
+                <button class="close-modal-btn" data-modal="detailsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="details-inspect-wrapper">
+                    <div class="inspect-row">
+                        <span class="inspect-label">Task UUID:</span>
+                        <span class="inspect-value text-accent" id="inspectId">-</span>
+                    </div>
+                    <div class="inspect-row">
+                        <span class="inspect-label">Task Title:</span>
+                        <h4 class="inspect-value" id="inspectTitle">-</h4>
+                    </div>
+                    <div class="inspect-row">
+                        <span class="inspect-label">Detailed Description:</span>
+                        <p class="inspect-value description-block" id="inspectDescription">-</p>
+                    </div>
+                    <div class="form-row">
+                        <div class="inspect-row">
+                            <span class="inspect-label">Category Node:</span>
+                            <span class="badge" id="inspectCategory">-</span>
+                        </div>
+                        <div class="inspect-row">
+                            <span class="inspect-label">Priority Node:</span>
+                            <span class="badge" id="inspectPriority">-</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="inspect-row">
+                            <span class="inspect-label">Creation Date:</span>
+                            <span class="inspect-value" id="inspectCreatedAt">-</span>
+                        </div>
+                        <div class="inspect-row">
+                            <span class="inspect-label">Target Terminus:</span>
+                            <span class="inspect-value text-warning" id="inspectDueDate">-</span>
+                        </div>
+                    </div>
+                    <div class="inspect-row">
+                        <span class="inspect-label">Current State Status:</span>
+                        <span class="badge" id="inspectStatus">-</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer-actions">
+                <button class="btn btn-secondary cancel-modal-btn" data-modal="detailsModal">Dismiss View</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
